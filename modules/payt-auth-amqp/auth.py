@@ -338,11 +338,10 @@ class PAYTAuth:
 		exists = await self._db_conn.service_exists(user_id)
 		pw_match = 0
 		if exists:
-			pw_hash = hashlib.sha256(password.encode()).hexdigest()
 			salt = await self._db_conn.get_service_salt(user_id)
 			real_pwhash = await self._db_conn.get_service_pw(user_id)
 			# password == SERVICES_DB[user_id]['secret']
-			pw_match = await self._cryptohash.comparePW(salt, pw_hash, real_pwhash)
+			pw_match = await self._cryptohash.comparePW(salt, password, real_pwhash)
 		
 		conditions = [
 			exists and pw_match,
